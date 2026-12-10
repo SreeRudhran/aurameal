@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* -------------------------------------------------------------------- */
+/*  DESIGN TOKENS — Oripio-inspired design system                       */
+/*  Single source of truth. Light values in :root, dark in .dark class. */
+/*  Theme is toggled via JS class on <html> (default: dark).            */
+/* -------------------------------------------------------------------- */
+
+:root {
+  /* ── Light theme surfaces ── */
+  --bg:           #FDF8F4;
+  --surface:      #FFFFFF;
+  --surface-2:    #F5EFE8;
+  --surface-glass: rgba(255,255,255,0.85);
+  --border:       rgba(0,0,0,0.08);
+
+  /* ── Light text ── */
+  --text-primary:   #1A1A1A;
+  --text-secondary: #6B6B6B;
+  --text-tertiary:  #9A9A9A;
+  --text-on-accent: #FFFFFF;
+
+  /* ── Brand / accent ── */
+  --accent-orange:   #E8700A;
+  --accent-orange-h: #C45F00;   /* hover / pressed */
+  --accent-protein:  #4FA8FF;   /* blue */
+  --accent-carbs:    #34C48D;   /* green */
+  --accent-fat:      #9B8FF5;   /* purple */
+  --accent-water:    #4FA8FF;
+  --accent-success:  #34C471;
+  --accent-danger:   #FF5B52;
+
+  /* backward-compat aliases */
+  --accent-calories: var(--accent-orange);
+
+  /* ── Geometry ── */
+  --radius-card:    1.25rem;
+  --radius-control: 0.875rem;
+  --radius-pill:    999px;
+
+  /* ── Elevation ── */
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08);
+  --shadow-nav:  0 -1px 0 rgba(0,0,0,0.05), 0 -8px 24px rgba(0,0,0,0.08);
+
+  --font-system: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", Roboto, sans-serif;
+}
+
+/* ── Dark theme (applied via .dark class on <html>) ── */
+.dark {
+  --bg:           #0D0D0D;
+  --surface:      #1A1A1A;
+  --surface-2:    #252525;
+  --surface-glass: rgba(26,26,26,0.88);
+  --border:       rgba(255,255,255,0.08);
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #9A9A9A;
+  --text-tertiary:  #6B6B6B;
+  --text-on-accent: #FFFFFF;
+
+  --accent-orange:   #F07020;
+  --accent-orange-h: #E8700A;
+  --accent-protein:  #5BAAFF;
+  --accent-carbs:    #3DD4A0;
+  --accent-fat:      #A89CF5;
+  --accent-water:    #5BAAFF;
+  --accent-success:  #3DDB82;
+  --accent-danger:   #FF6B62;
+
+  --accent-calories: var(--accent-orange);
+
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.5), 0 8px 24px rgba(0,0,0,0.6);
+  --shadow-nav:  0 -1px 0 rgba(255,255,255,0.04), 0 -8px 24px rgba(0,0,0,0.7);
+}
+
+/* ── Tailwind theme mapping ── */
+@theme inline {
+  --color-bg:          var(--bg);
+  --color-surface:     var(--surface);
+  --color-surface-2:   var(--surface-2);
+  --color-surface-glass: var(--surface-glass);
+  --color-border:      var(--border);
+
+  --color-text-primary:   var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary:  var(--text-tertiary);
+  --color-text-on-accent: var(--text-on-accent);
+
+  --color-orange:    var(--accent-orange);
+  --color-calories:  var(--accent-orange);
+  --color-protein:   var(--accent-protein);
+  --color-carbs:     var(--accent-carbs);
+  --color-fat:       var(--accent-fat);
+  --color-water:     var(--accent-water);
+  --color-success:   var(--accent-success);
+  --color-danger:    var(--accent-danger);
+
+  --radius-card:    var(--radius-card);
+  --radius-control: var(--radius-control);
+  --radius-pill:    var(--radius-pill);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-nav:  var(--shadow-nav);
+
+  --font-sans: var(--font-system);
+}
+
+/* ── Base resets ── */
+* { border-color: var(--border); }
+
+html { -webkit-tap-highlight-color: transparent; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-system);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+/* ── Tabular numbers — prevent digit-width jitter ── */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ── Hide scrollbars on chip/filter rows ── */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Orange range slider ── */
+.slider-orange {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--accent-orange) 0%,
+    var(--accent-orange) var(--pct, 30%),
+    var(--surface-2) var(--pct, 30%),
+    var(--surface-2) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+.slider-orange::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  background: var(--accent-orange);
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  cursor: pointer;
+}
+.slider-orange::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: var(--accent-orange);
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  cursor: pointer;
+}
+
+/* ── Toggle switch ── */
+.toggle-switch {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.toggle-switch.on { background: var(--accent-orange); }
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+.toggle-switch.on::after { transform: translateX(22px); }
+
+/* ── Reduce motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
